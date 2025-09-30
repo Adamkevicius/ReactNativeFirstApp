@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import MyButton from './components/MyButton';
 import MyBox from './components/MyBox';
 
@@ -28,11 +28,9 @@ const changeBoxColor = (boxNumber, newColor) => {
   return (
         <View style={styles.parentView}>
           <View style={styles.leftView}>
-            <TouchableOpacity style={styles.button} onPress={
+            <MyButton name="Button1" onPress = {
               () => changeBoxColor(1, "yellow")
-            }>
-              <Text style={styles.buttonText}>Button1</Text>
-            </TouchableOpacity>
+            } />
             <MyButton name="Button2" onPress = {
               () => changeBoxColor(2, "green")
             } />
@@ -47,9 +45,7 @@ const changeBoxColor = (boxNumber, newColor) => {
             <MyBox name="Box1" color={boxColors.box1}/>
             <MyBox name="Box2" color={boxColors.box2}/>
             <MyBox name="Box3" color={boxColors.box3}/>
-            <View style={[styles.box, {backgroundColor: boxColors.box4}]}>
-              <Text style={styles.boxText}>Box4</Text>
-            </View>
+            <MyBox name="Box4" color={boxColors.box4}/>
           </View>
         </View>
   );
@@ -69,29 +65,5 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#895129',
     justifyContent: "center"
-  },
-  button: {
-    height: 50,
-    backgroundColor: '#858383ff',
-    borderWidth: 3,
-    borderColor: '#9ACD32',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginHorizontal: 25,
-    marginBottom: 45,
-  },
-  buttonText: {
-    color: '#000000',
-    fontWeight: 'bold',
-  },
-  box: {
-    height: 100,
-    marginHorizontal: 25,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
-  boxText: {
-      fontWeight: 'bold',
-      fontSize: 24
-    }
+  }
 });
